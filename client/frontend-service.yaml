@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: frontend  # Make sure this matches your frontend deployment's label
+  ports:
+    - protocol: TCP
+      port: 80  # Internal port
+      targetPort: 3000  # The port your Next.js app is running on
